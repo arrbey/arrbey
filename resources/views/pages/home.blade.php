@@ -5,194 +5,278 @@
     {{-- ═══════════════════════════════════════════════════════════════════════════
     1. HERO SECTION
     ═══════════════════════════════════════════════════════════════════════════ --}}
-    <section class="relative overflow-hidden min-h-[85vh] flex items-center bg-white pt-32 pb-24 lg:pt-36 lg:pb-32 border-b border-slate-100">
+    <section class="relative overflow-hidden min-h-screen flex items-center bg-gradient-to-br from-[#031022] via-[#051830] to-[#010915] pt-32 pb-24 lg:pt-36 lg:pb-32 border-b border-slate-900 text-white">
 
-        {{-- Clean Decorative Background --}}
-        <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-            {{-- Soft radial glows --}}
-            <div
-                class="absolute -top-[10%] -right-[10%] w-[50%] h-[50%] bg-blue-100/50 rounded-full mix-blend-multiply filter blur-[100px] opacity-70">
-            </div>
-            <div
-                class="absolute top-[20%] -left-[10%] w-[60%] h-[60%] bg-purple-100/50 rounded-full mix-blend-multiply filter blur-[120px] opacity-60">
-            </div>
-            <div
-                class="absolute -bottom-[20%] right-[20%] w-[50%] h-[50%] bg-pink-100/40 rounded-full mix-blend-multiply filter blur-[100px] opacity-70">
-            </div>
-            {{-- Subtle Grid --}}
-            <div class="absolute inset-0 opacity-[0.4]"
-                style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 40px 40px;"></div>
-        </div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 -mt-24 lg:-mt-32">
-            {{-- Clean Floating Cards (Background for Desktop) --}}
-            <div class="absolute inset-0 w-full h-full pointer-events-none hidden lg:block z-0" x-data>
-                @php
-                    $heroStats = [
-                        ['id' => 'student-count-desktop', 'value' => $stats['students'] ?? 0, 'label' => 'Pelajar Aktif', 'icon' => 'https://img.icons8.com/3d-fluency/100/graduation-cap.png', 'delay' => '0s', 'top' => '10%', 'left' => '1%', 'bg' => 'bg-white', 'text' => 'text-blue-600', 'iconbg' => 'bg-blue-50'],
-                        ['id' => 'course-count-desktop', 'value' => $stats['courses'] ?? 0, 'label' => 'Kursus', 'icon' => 'https://img.icons8.com/3d-fluency/100/open-book.png', 'delay' => '2s', 'top' => '65%', 'left' => '3%', 'bg' => 'bg-white', 'text' => 'text-purple-600', 'iconbg' => 'bg-purple-50'],
-                        ['id' => 'instructor-count-desktop', 'value' => $stats['instructors'] ?? 0, 'label' => 'Instruktur', 'icon' => 'https://img.icons8.com/3d-fluency/100/conference-call.png', 'delay' => '4s', 'top' => '15%', 'left' => '82%', 'bg' => 'bg-white', 'text' => 'text-amber-500', 'iconbg' => 'bg-amber-50'],
-                        ['id' => 'bootcamp-count-desktop', 'value' => $stats['bootcamps'] ?? 0, 'label' => 'Bootcamp', 'icon' => 'https://img.icons8.com/3d-fluency/100/rocket.png', 'delay' => '6s', 'top' => '60%', 'left' => '82%', 'bg' => 'bg-white', 'text' => 'text-emerald-500', 'iconbg' => 'bg-emerald-50'],
-                    ];
-                @endphp
-                @foreach($heroStats as $stat)
-                    <div class="absolute p-4 rounded-2xl border border-slate-100 shadow-xl shadow-slate-200/50 clean-card animate-float {{ $stat['bg'] }} min-w-[180px] text-left pointer-events-auto"
-                        style="top: {{ $stat['top'] }}; left: {{ $stat['left'] }}; animation-delay: {{ $stat['delay'] }}">
-                        <div class="flex items-center gap-3">
-                            <div
-                                class="w-10 h-10 rounded-full {{ $stat['iconbg'] }} flex items-center justify-center overflow-hidden">
-                                <img src="{{ $stat['icon'] }}" alt="{{ $stat['label'] }}" class="w-8 h-8 object-contain" decoding="async" fetchpriority="high">
-                            </div>
-                            <div>
-                                <div class="text-xl font-black text-slate-800 tracking-tight">
-                                    <span id="{{ $stat['id'] }}">{{ number_format($stat['value']) }}</span>+</div>
-                                <div class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">
-                                    {{ $stat['label'] }}</div>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-
-            <div class="flex flex-col items-center justify-center text-center relative z-20 w-full max-w-3xl mx-auto">
-
-
-
-                {{-- Main Content --}}
-                <div class="relative z-10 w-full flex flex-col items-center">
-                    <h1
-                        class="text-4xl sm:text-5xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-                        {!! \App\Models\Setting::get('hero_title_main', "Tingkatkan Skill Kariermu Hari Ini.") !!}
-                    </h1>
-
-                    <div class="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl leading-relaxed mx-auto">
-                        {!! \App\Models\Setting::get('hero_description', 'Akses ribuan kursus online, bootcamp interaktif, dan buku digital dari praktisi industri terbaik.') !!}
-                    </div>
-
-                    <div class="mt-10 flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center">
-                        <a href="{{ route('courses.index') }}"
-                            class="group inline-flex items-center justify-center px-8 py-4 font-bold text-white bg-blue-600 rounded-full shadow-lg shadow-blue-600/30 hover:bg-blue-700 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
-                            <span class="relative flex items-center gap-2">
-                                Mulai Belajar Sekarang
-                                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none"
-                                    stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                </svg>
-                            </span>
-                        </a>
-                        <a href="{{ route('bootcamps.index') }}"
-                            class="inline-flex items-center justify-center px-8 py-4 font-bold text-slate-700 bg-white border border-slate-200 rounded-full hover:bg-slate-50 hover:border-slate-300 shadow-sm transition-all duration-300">
-                            Eksplor Bootcamp
-                        </a>
-                    </div>
-
-                    <div
-                        class="mt-10 flex items-center gap-4 text-sm text-slate-500 font-medium hidden sm:flex justify-center">
-                        <div class="flex -space-x-3">
-                            @foreach($recentUsers as $index => $u)
-                                @php
-                                    if (is_object($u)) {
-                                        $userName = $u->name ?? 'User';
-                                        $userAvatar = avatarUrl($u);
-                                    } elseif (is_array($u)) {
-                                        $userName = $u['name'] ?? 'User';
-                                        $avatar = $u['avatar'] ?? null;
-                                        $userAvatar = avatarUrl($avatar, $userName);
-                                    } else {
-                                        $userName = 'User';
-                                        $userAvatar = avatarUrl(null, 'User');
-                                    }
-                                @endphp
-                                <img class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm relative"
-                                    style="z-index: {{ 50 - (int) $index }}"
-                                    src="{{ $userAvatar }}"
-                                    title="{{ $userName }}"
-                                    alt="{{ $userName }}"
-                                    decoding="async" />
-                            @endforeach
-                            <div
-                                class="w-10 h-10 rounded-full border-2 border-white bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-xs shadow-sm relative z-0">
-                                <span id="student-count">{{ number_format($stats['students'] ?? 0) }}</span>
-                            </div>
-                        </div>
-                        <span>Telah bergabung bersama kami.</span>
-                    </div>
-                </div>
-
-                {{-- Mobile Stats Row (Visible on small screens only) --}}
-                <div class="lg:hidden w-full grid grid-cols-2 gap-3 mt-12 relative z-10">
-                    @php
-                        $mobileStats = [
-                            ['id' => 'student-count-mobile', 'value' => $stats['students'] ?? 0, 'label' => 'Pelajar Aktif'],
-                            ['id' => 'course-count-mobile', 'value' => $stats['courses'] ?? 0, 'label' => 'Kursus'],
-                            ['id' => 'instructor-count-mobile', 'value' => $stats['instructors'] ?? 0, 'label' => 'Instruktur'],
-                            ['id' => 'bootcamp-count-mobile', 'value' => $stats['bootcamps'] ?? 0, 'label' => 'Bootcamp']
-                        ]
-                    @endphp
-                    @foreach($mobileStats as $stat)
-                        <div class="p-4 rounded-xl border border-slate-100 bg-white shadow-sm text-center">
-                            <p class="text-xl font-extrabold text-blue-600"><span id="{{ $stat['id'] }}">{{ number_format($stat['value']) }}</span>+</p>
-                            <p class="text-xs text-slate-500 uppercase font-semibold tracking-wide mt-1">{{ $stat['label'] }}</p>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-
-        {{-- Decorative bottom transition --}}
-        <div class="absolute bottom-0 left-0 w-full overflow-hidden" aria-hidden="true"
-            style="transform: rotate(180deg); margin-bottom: -1px;">
-            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
-                class="w-full h-10 sm:h-14">
-                <path d="M0 60 L0 30 Q360 0 720 30 Q1080 60 1440 30 L1440 60 Z" fill="#ffffff" />
+        {{-- Interactive Global Globe & Grid Network Background --}}
+        <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-40" aria-hidden="true">
+            {{-- Glowing radial spots --}}
+            <div class="absolute -top-[10%] -right-[10%] w-[60%] h-[60%] bg-blue-500/10 rounded-full filter blur-[120px]"></div>
+            <div class="absolute top-[20%] -left-[10%] w-[60%] h-[60%] bg-indigo-500/10 rounded-full filter blur-[150px]"></div>
+            <div class="absolute -bottom-[20%] right-[20%] w-[50%] h-[50%] bg-[#d4af37]/5 rounded-full filter blur-[100px]"></div>
+            
+            {{-- Subtle Global Mesh/Grid lines --}}
+            <div class="absolute inset-0 opacity-[0.15]"
+                style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+            
+            {{-- Vector Skyline (Siluet Kota Malam) --}}
+            <svg class="absolute bottom-0 left-0 w-full h-[200px] text-[#041224]/80 z-0" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="currentColor">
+                <path d="M0,150 L30,150 L30,120 L60,120 L60,160 L90,160 L90,100 L120,100 L120,170 L160,170 L160,80 L200,80 L200,160 L240,160 L240,130 L270,130 L270,175 L310,175 L310,110 L350,110 L350,150 L380,150 L380,90 L420,90 L420,170 L470,170 L470,70 L520,70 L520,160 L560,160 L560,120 L600,120 L600,180 L650,180 L650,95 L690,95 L690,150 L730,150 L730,85 L780,85 L780,165 L820,165 L820,115 L860,115 L860,170 L910,170 L910,60 L970,60 L970,160 L1010,160 L1010,100 L1050,100 L1050,175 L1100,175 L1100,75 L1150,75 L1150,155 L1200,155 L1200,125 L1250,125 L1250,180 L1300,180 L1300,90 L1350,90 L1350,160 L1400,160 L1400,130 L1440,130 L1440,200 L0,200 Z" />
             </svg>
         </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                {{-- Left Column: Text Content & Call-to-Actions --}}
+                <div class="lg:col-span-6 flex flex-col justify-center text-left">
+                    {{-- Badges / Tags --}}
+                    <div class="inline-flex flex-wrap items-center gap-2 mb-6">
+                        <span class="text-xs lg:text-sm font-bold tracking-widest text-[#f8b803] uppercase">
+                            TRAINING • CONSULTING • MENTORING • TRANSFORMATION
+                        </span>
+                    </div>
+
+                    {{-- Main Title --}}
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] text-white">
+                        ARRBEY GROUP <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#f8b803] to-[#e5c158]">
+                            Business Consulting and <br class="hidden sm:inline">Training Ecosystem
+                        </span> <br class="hidden lg:inline">
+                        <span class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-200">
+                            for Execution, Growth, Export, and Business Group Development
+                        </span>
+                    </h1>
+
+                    {{-- Subtitle / Description --}}
+                    <p class="mt-6 text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+                        Arrbey membantu perusahaan, koperasi, UMKM, eksportir, institusi, dan pemimpin organisasi membangun kapasitas bisnis melalui konsultasi, training, mentoring, kurikulum modular, diagnostic tools, dan implementation roadmap.
+                    </p>
+
+                    {{-- Buttons Row --}}
+                    <div class="mt-10 flex flex-wrap items-center gap-4 sm:gap-6">
+                        <a href="{{ route('courses.index') }}"
+                            class="inline-flex items-center justify-center px-6 py-3.5 font-bold text-white bg-gradient-to-r from-[#c01d2f] to-[#e52d3d] rounded-md shadow-lg shadow-red-900/40 hover:from-[#d92235] hover:to-[#f03a4b] hover:shadow-xl hover:shadow-red-900/60 transition-all duration-300 transform hover:-translate-y-0.5">
+                            EXPLORE OUR PROGRAMS
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </a>
+                        
+                        <a href="#"
+                            class="inline-flex items-center justify-center px-6 py-3.5 font-bold text-[#f8b803] border border-[#f8b803]/50 rounded-md hover:bg-[#f8b803]/10 hover:border-[#f8b803] transition-all duration-300 transform hover:-translate-y-0.5">
+                            DOWNLOAD COMPANY PROFILE
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                        </a>
+
+                        <a href="#" class="inline-flex items-center gap-3 group text-slate-300 hover:text-[#f8b803] transition-colors duration-300">
+                            <span class="w-10 h-10 rounded-full border border-slate-500 group-hover:border-[#f8b803] flex items-center justify-center bg-slate-800/50 group-hover:bg-[#f8b803]/10 transition-all duration-300">
+                                <svg class="w-4 h-4 text-[#f8b803] fill-current ml-0.5" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                            </span>
+                            <div class="text-xs text-left">
+                                <span class="block font-bold uppercase tracking-wider text-slate-400 group-hover:text-slate-200">WATCH VIDEO</span>
+                                <span class="block text-slate-500">About Arrbey Group</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                {{-- Right Column: Interactive Ecosystem Circle --}}
+                <div class="lg:col-span-6 flex justify-center items-center relative py-12 lg:py-0">
+                    <div class="relative w-[340px] h-[340px] sm:w-[480px] sm:h-[480px] flex items-center justify-center">
+                        
+                        {{-- Background City Lights/Globes inside the circle --}}
+                        <div class="absolute inset-4 rounded-full bg-[#05162b] border border-slate-800/80 overflow-hidden shadow-2xl shadow-blue-900/30">
+                            <div class="absolute inset-0 opacity-40 bg-[radial-gradient(#2563eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                        </div>
+
+                        {{-- Slow Rotating Outer Orbit Rings --}}
+                        <div class="absolute w-[86%] h-[86%] rounded-full border border-[#f8b803]/30 border-dashed animate-[spin_120s_linear_infinite] pointer-events-none"></div>
+                        <div class="absolute w-[86%] h-[86%] rounded-full border border-[#f8b803]/10 pointer-events-none"></div>
+                        
+                        {{-- Center Core Circle --}}
+                        <div class="absolute z-20 w-[42%] h-[42%] rounded-full bg-[#030e1b] border-4 border-[#f8b803] shadow-xl flex flex-col justify-center items-center text-center p-4">
+                            @php
+                                $ecoLogo = \App\Models\Setting::get('ecosystem_center_logo');
+                                $ecoTitle = \App\Models\Setting::get('ecosystem_center_title', 'ARRBEY');
+                                $ecoSubtitle = \App\Models\Setting::get('ecosystem_center_subtitle', 'GROUP');
+                                $ecoMotto = \App\Models\Setting::get('ecosystem_center_motto', "From Plan to Execute.\nFrom Brand to Demand.\nFrom Local to Global.");
+                            @endphp
+                            
+                            @if($ecoLogo)
+                                <img src="{{ storageUrl($ecoLogo) }}" class="w-10 h-10 sm:w-14 sm:h-14 mb-1 object-contain drop-shadow-[0_2px_5px_rgba(248,184,3,0.5)]" alt="Ecosystem Logo">
+                            @else
+                                <!-- Premium Gold Arrbey Logo Fallback -->
+                                <svg class="w-10 h-10 sm:w-14 sm:h-14 mb-1 drop-shadow-[0_2px_5px_rgba(248,184,3,0.5)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M50 12 L22 82 L38 82 L50 48 L62 82 L78 82 Z" fill="url(#arrbeyGoldGrad)" />
+                                    <path d="M50 48 L38 82 L62 82 Z" fill="#030e1b" />
+                                    <path d="M43 65 L57 65 L50 48 Z" fill="url(#arrbeyGoldGradLight)" />
+                                    <defs>
+                                        <linearGradient id="arrbeyGoldGrad" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#f8b803" />
+                                            <stop offset="50%" stop-color="#e5c158" />
+                                            <stop offset="100%" stop-color="#b89327" />
+                                        </linearGradient>
+                                        <linearGradient id="arrbeyGoldGradLight" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8" />
+                                            <stop offset="100%" stop-color="#e5c158" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            @endif
+
+                            <h2 class="text-xs sm:text-sm font-extrabold tracking-widest text-[#f8b803]">{{ $ecoTitle }}</h2>
+                            @if($ecoSubtitle)
+                                <div class="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-widest border-t border-slate-800 pt-0.5 mt-0.5">{{ $ecoSubtitle }}</div>
+                            @endif
+                            @if($ecoMotto)
+                                <div class="hidden sm:block text-[8px] text-slate-300 mt-2 font-medium leading-tight">
+                                    {!! nl2br(e($ecoMotto)) !!}
+                                </div>
+                            @endif
+                        </div>
+
+                        {{-- Dynamic & Fallback Outer Nodes --}}
+                        @php
+                            $positions = [
+                                1 => ['top' => '7%', 'left' => '50%', 'color' => 'text-red-600'],
+                                2 => ['top' => '28.5%', 'left' => '86.4%', 'color' => 'text-emerald-600'],
+                                3 => ['top' => '71.5%', 'left' => '86.4%', 'color' => 'text-amber-600'],
+                                4 => ['top' => '93%', 'left' => '50%', 'color' => 'text-purple-600'],
+                                5 => ['top' => '71.5%', 'left' => '13.6%', 'color' => 'text-blue-600'],
+                                6 => ['top' => '28.5%', 'left' => '13.6%', 'color' => 'text-[#d4af37]'],
+                            ];
+
+                            $hasDynamic = isset($homepageInstitutions) && $homepageInstitutions->count() > 0;
+                            
+                            $displayNodes = [];
+                            if ($hasDynamic) {
+                                foreach($homepageInstitutions as $inst) {
+                                    if ($inst->position_order >= 1 && $inst->position_order <= 6) {
+                                        $displayNodes[$inst->position_order] = [
+                                            'abbr' => $inst->abbreviation ?? $inst->name,
+                                            'name' => $inst->name,
+                                            'desc' => $inst->tagline,
+                                            'slug' => $inst->slug,
+                                        ];
+                                    }
+                                }
+                            }
+
+                            // Fallback default values if not configured in DB
+                            $defaults = [
+                                1 => ['abbr' => 'SEN', 'name' => 'Sekolah Ekspor Nasional', 'desc' => 'EXPORT TO EXECUTE', 'slug' => 'sekolah-ekspor-nasional'],
+                                2 => ['abbr' => 'SPI', 'name' => 'Sekolah Pangan International', 'desc' => 'FOOD & AGRIBUSINESS GROWTH', 'slug' => 'sekolah-pangan-international'],
+                                3 => ['abbr' => 'SKI', 'name' => 'Sekolah Koperasi Indonesia', 'desc' => 'COOPERATIVE TO COMPETITIVE', 'slug' => 'sekolah-koperasi-indonesia'],
+                                4 => ['abbr' => 'CSA', 'name' => 'Conglomerate School Arrbey', 'desc' => 'CONGLOMERATE TO COMPETE', 'slug' => 'conglomerate-school-arrbey'],
+                                5 => ['abbr' => 'MSA', 'name' => 'Management School Arrbey', 'desc' => 'PLAN TO EXECUTE', 'slug' => 'management-school-arrbey'],
+                                6 => ['abbr' => 'BMA', 'name' => 'Branding Marketing School Arrbey', 'desc' => 'BRAND TO DEMAND', 'slug' => 'branding-marketing-school-arrbey'],
+                            ];
+
+                            for($i = 1; $i <= 6; $i++) {
+                                if (!isset($displayNodes[$i])) {
+                                    $displayNodes[$i] = $defaults[$i];
+                                }
+                            }
+                        @endphp
+
+                        @foreach($displayNodes as $posNum => $node)
+                            @php
+                                $pos = $positions[$posNum];
+                            @endphp
+                            <div class="absolute z-30 ecosystem-node" style="top: {{ $pos['top'] }}; left: {{ $pos['left'] }}; transform: translate(-50%, -50%);">
+                                <a href="{{ route('courses.index') }}?institution={{ $node['slug'] }}" class="node-circle">
+                                    <div class="node-abbr {{ $pos['color'] }}">{{ $node['abbr'] }}</div>
+                                    <div class="node-name">{{ $node['name'] }}</div>
+                                    @if($node['desc'])
+                                        <div class="node-desc">{{ $node['desc'] }}</div>
+                                    @endif
+                                </a>
+                            </div>
+                        @endforeach
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        {{-- Section CSS styles & keyframe animations inside blade context --}}
         <style>
-            @keyframes float {
-                0% {
-                    transform: translateY(0px);
+            .ecosystem-node {
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+            .ecosystem-node:hover {
+                z-index: 50;
+            }
+            .node-circle {
+                width: 80px;
+                height: 80px;
+                border-radius: 50%;
+                background-color: #ffffff;
+                border: 2px solid #f8b803;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                padding: 4px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+            @media (min-width: 640px) {
+                .node-circle {
+                    width: 110px;
+                    height: 110px;
+                    border-width: 3px;
                 }
-
-                50% {
-                    transform: translateY(-15px);
+            }
+            .ecosystem-node:hover .node-circle {
+                transform: scale(1.15);
+                box-shadow: 0 0 20px rgba(248, 184, 3, 0.6);
+                border-color: #ffffff;
+            }
+            .node-abbr {
+                font-size: 11px;
+                font-weight: 800;
+                line-height: 1;
+            }
+            @media (min-width: 640px) {
+                .node-abbr {
+                    font-size: 15px;
                 }
-
-                100% {
-                    transform: translateY(0px);
+            }
+            .node-name {
+                font-size: 6px;
+                color: #334155;
+                font-weight: 600;
+                margin-top: 2px;
+                line-height: 1.1;
+                max-width: 90%;
+            }
+            @media (min-width: 640px) {
+                .node-name {
+                    font-size: 8px;
+                    margin-top: 3px;
                 }
             }
-
-            .animate-float {
-                animation: float 6s ease-in-out infinite;
+            .node-desc {
+                font-size: 4.5px;
+                color: #0f172a;
+                font-weight: 800;
+                margin-top: 2px;
+                letter-spacing: 0.2px;
+                line-height: 1;
             }
-
-            .clean-card {
-                transition: transform 0.3s ease, box-shadow 0.3s ease;
-            }
-
-            .clean-card:hover {
-                transform: translateY(-5px) scale(1.03);
-                z-index: 20;
-                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-            }
-
-            .hover-elevate {
-                transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
-            }
-
-            .hover-elevate:hover {
-                transform: translateY(-16px);
-                box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.1),
-                            0 15px 30px -20px rgba(0, 0, 0, 0.05);
-            }
-
-            .hover-elevate img {
-                transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
-            }
-
-            .hover-elevate:hover img {
-                transform: scale(1.05);
+            @media (min-width: 640px) {
+                .node-desc {
+                    font-size: 6px;
+                    margin-top: 4px;
+                }
             }
         </style>
     </section>

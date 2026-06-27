@@ -605,63 +605,116 @@
 
     {{-- TAB: LANDING PAGE --}}
     <div x-show="tab === 'landing'" x-cloak>
-        <form action="{{ route('admin.settings.update') }}" method="POST">
-            @csrf
-            <input type="hidden" name="group" value="landing">
-            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm max-w-3xl">
-                <div class="px-6 py-4 border-b border-gray-100">
-                    <h3 class="font-semibold text-gray-900 text-base">Konten Landing Page</h3>
-                    <p class="text-xs text-gray-500 mt-0.5">Kelola teks utama di halaman depan</p>
-                </div>
-                <div class="p-6 space-y-6">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Hero Title Accent (Top Label)</label>
-                        <input type="text" name="settings[hero_title_accent]" value="{{ $settings['landing']['hero_title_accent'] ?? '' }}"
-                               class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Hero Title Main</label>
-                        <textarea name="settings[hero_title_main]" rows="2" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['hero_title_main'] ?? '' }}</textarea>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Hero Description</label>
-                        <textarea name="settings[hero_description]" rows="3" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['hero_description'] ?? '' }}</textarea>
-                    </div>
-                    <div class="border-t border-gray-100 pt-6 space-y-6">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Benefit Section Title</label>
-                            <textarea name="settings[landing_benefit_title]" rows="2" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['landing_benefit_title'] ?? '' }}</textarea>
+        <div class="grid lg:grid-cols-3 gap-6">
+            
+            {{-- Left Column: Teks & Konten --}}
+            <div class="lg:col-span-2 space-y-6">
+                <form action="{{ route('admin.settings.update') }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="group" value="landing">
+                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm">
+                        <div class="px-6 py-4 border-b border-gray-100">
+                            <h3 class="font-semibold text-gray-900 text-base">Konten Landing Page</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">Kelola teks utama di halaman depan</p>
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Benefit Section Subtitle</label>
-                            <textarea name="settings[landing_benefit_subtitle]" rows="2" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['landing_benefit_subtitle'] ?? '' }}</textarea>
-                        </div>
-                    </div>
+                        <div class="p-6 space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1.5">Hero Title Accent (Top Label)</label>
+                                <input type="text" name="settings[hero_title_accent]" value="{{ $settings['landing']['hero_title_accent'] ?? '' }}"
+                                       class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1.5">Hero Title Main</label>
+                                <textarea name="settings[hero_title_main]" rows="2" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['hero_title_main'] ?? '' }}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1.5">Hero Description</label>
+                                <textarea name="settings[hero_description]" rows="3" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['hero_description'] ?? '' }}</textarea>
+                            </div>
 
-                    <div class="border-t border-gray-100 pt-6">
-                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Program Section Title</label>
-                        <textarea name="settings[landing_program_title]" rows="2" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['landing_program_title'] ?? '' }}</textarea>
-                    </div>
+                            <div class="border-t border-gray-100 pt-6 space-y-6">
+                                <h4 class="font-bold text-gray-900 text-sm">Pusat Diagram Ekosistem (Hero)</h4>
+                                <div class="grid sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Judul Utama (Title)</label>
+                                        <input type="text" name="settings[ecosystem_center_title]" value="{{ $settings['landing']['ecosystem_center_title'] ?? 'ARRBEY' }}"
+                                               class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Sub-judul (Subtitle)</label>
+                                        <input type="text" name="settings[ecosystem_center_subtitle]" value="{{ $settings['landing']['ecosystem_center_subtitle'] ?? 'GROUP' }}"
+                                               class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1.5">Motto / Slogan (Gunakan baris baru untuk memisahkan motto)</label>
+                                    <textarea name="settings[ecosystem_center_motto]" rows="3" placeholder="From Plan to Execute.&#10;From Brand to Demand.&#10;From Local to Global."
+                                              class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['ecosystem_center_motto'] ?? '' }}</textarea>
+                                </div>
+                            </div>
 
-                    <div class="border-t border-gray-100 pt-6 space-y-6">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Gallery Section Title</label>
-                            <textarea name="settings[landing_gallery_title]" rows="2" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['landing_gallery_title'] ?? '' }}</textarea>
+                            <div class="border-t border-gray-100 pt-6 space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1.5">Benefit Section Title</label>
+                                    <textarea name="settings[landing_benefit_title]" rows="2" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['landing_benefit_title'] ?? '' }}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1.5">Benefit Section Subtitle</label>
+                                    <textarea name="settings[landing_benefit_subtitle]" rows="2" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['landing_benefit_subtitle'] ?? '' }}</textarea>
+                                </div>
+                            </div>
+
+                            <div class="border-t border-gray-100 pt-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1.5">Program Section Title</label>
+                                <textarea name="settings[landing_program_title]" rows="2" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['landing_program_title'] ?? '' }}</textarea>
+                            </div>
+
+                            <div class="border-t border-gray-100 pt-6 space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1.5">Gallery Section Title</label>
+                                    <textarea name="settings[landing_gallery_title]" rows="2" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['landing_gallery_title'] ?? '' }}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1.5">Gallery Section Subtitle</label>
+                                    <textarea name="settings[landing_gallery_subtitle]" rows="2" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['landing_gallery_subtitle'] ?? '' }}</textarea>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Gallery Section Subtitle</label>
-                            <textarea name="settings[landing_gallery_subtitle]" rows="2" class="tinymce w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">{{ $settings['landing']['landing_gallery_subtitle'] ?? '' }}</textarea>
+                        <div class="px-6 py-4 border-t border-gray-100 bg-gray-50 rounded-b-2xl flex justify-end">
+                            <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-600 text-white text-sm font-semibold hover:bg-primary-700 transition-all shadow-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                Simpan Konten Landing
+                            </button>
                         </div>
                     </div>
-                </div>
-                <div class="px-6 py-4 border-t border-gray-100 bg-gray-50 rounded-b-2xl flex justify-end">
-                    <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-600 text-white text-sm font-semibold hover:bg-primary-700 transition-all shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        Simpan Konten Landing
-                    </button>
+                </form>
+            </div>
+
+            {{-- Right Column: Upload Logo Pusat Ekosistem --}}
+            <div class="space-y-5">
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm">
+                    <div class="px-5 py-4 border-b border-gray-100">
+                        <h3 class="font-semibold text-gray-900 text-sm">Logo Pusat Ekosistem</h3>
+                        <p class="text-xs text-gray-400 mt-0.5">PNG/SVG transparan, maks 2MB</p>
+                    </div>
+                    <div class="p-5">
+                        @php $ecoLogo = \App\Models\Setting::get('ecosystem_center_logo'); @endphp
+                        <form action="{{ route('admin.settings.upload-ecosystem-logo') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            <x-image-upload 
+                                name="ecosystem_logo" 
+                                :value="storageUrl($ecoLogo, '')" 
+                                label="" 
+                                info="Logo 'A' Emas di tengah diagram" 
+                                aspect="h-24"
+                                onchange="this.form.submit()"
+                            />
+                        </form>
+                    </div>
                 </div>
             </div>
-        </form>
+
+        </div>
     </div>
 
 </div>

@@ -20,12 +20,41 @@
                 @error('name') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
             </div>
 
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">Singkatan (Abbreviation)</label>
+                    <input type="text" name="abbreviation" value="{{ old('abbreviation') }}" placeholder="Contoh: SEN"
+                           class="w-full rounded-xl border-gray-200 focus:border-primary-500 focus:ring-primary-500 py-3 px-4">
+                    @error('abbreviation') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">Posisi Diagram Hero (1 s/d 6)</label>
+                    <select name="position_order" class="w-full rounded-xl border-gray-200 focus:border-primary-500 focus:ring-primary-500 py-3 px-4">
+                        <option value="">-- Tidak Tampil di Diagram Hero --</option>
+                        @for($i=1; $i<=6; $i++)
+                            <option value="{{ $i }}" {{ old('position_order') == $i ? 'selected' : '' }}>
+                                Posisi {{ $i }} {{ $i == 1 ? '(Atas)' : ($i == 2 ? '(Kanan Atas)' : ($i == 3 ? '(Kanan Bawah)' : ($i == 4 ? '(Bawah)' : ($i == 5 ? '(Kiri Bawah)' : '(Kiri Atas)')))) }}
+                            </option>
+                        @endfor
+                    </select>
+                    @error('position_order') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
+                </div>
+            </div>
+
             <x-image-upload 
                 name="logo" 
                 label="Logo Lembaga" 
                 info="Format Square (1:1) direkomendasikan. Maks 2MB." 
                 aspect="aspect-square w-32"
             />
+
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-2">Slogan / Tagline</label>
+                <input type="text" name="tagline" value="{{ old('tagline') }}" placeholder="Contoh: EXPORT TO EXECUTE"
+                       class="w-full rounded-xl border-gray-200 focus:border-primary-500 focus:ring-primary-500 py-3 px-4">
+                @error('tagline') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
+            </div>
 
             <div>
                 <label class="block text-sm font-bold text-gray-700 mb-2">Deskripsi Singkat</label>

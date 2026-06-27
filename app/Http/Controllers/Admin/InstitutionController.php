@@ -27,10 +27,13 @@ class InstitutionController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name'        => 'required|string|max:255|unique:institutions,name',
-            'logo'        => 'nullable|image|max:2048',
-            'description' => 'nullable|string',
-            'is_active'   => 'nullable|boolean',
+            'name'           => 'required|string|max:255|unique:institutions,name',
+            'abbreviation'   => 'nullable|string|max:50',
+            'logo'           => 'nullable|image|max:2048',
+            'description'    => 'nullable|string',
+            'tagline'        => 'nullable|string|max:255',
+            'is_active'      => 'nullable|boolean',
+            'position_order' => 'nullable|integer|min:1|max:6',
         ]);
 
         $data['slug'] = Str::slug($data['name']);
@@ -55,10 +58,13 @@ class InstitutionController extends Controller
     public function update(Request $request, Institution $institution)
     {
         $data = $request->validate([
-            'name'        => 'required|string|max:255|unique:institutions,name,' . $institution->id,
-            'logo'        => 'nullable|image|max:2048',
-            'description' => 'nullable|string',
-            'is_active'   => 'nullable|boolean',
+            'name'           => 'required|string|max:255|unique:institutions,name,' . $institution->id,
+            'abbreviation'   => 'nullable|string|max:50',
+            'logo'           => 'nullable|image|max:2048',
+            'description'    => 'nullable|string',
+            'tagline'        => 'nullable|string|max:255',
+            'is_active'      => 'nullable|boolean',
+            'position_order' => 'nullable|integer|min:1|max:6',
         ]);
 
         $data['is_active'] = $request->has('is_active');

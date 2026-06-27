@@ -495,6 +495,9 @@ Route::middleware(['auth', 'verified', 'role:admin', 'audit', 'admin_idle'])
         Route::post('/settings/upload-favicon', [AdminSettingController::class, 'uploadFavicon'])
             ->middleware('throttle:upload')
             ->name('settings.upload-favicon');
+        Route::post('/settings/upload-ecosystem-logo', [AdminSettingController::class, 'uploadEcosystemLogo'])
+            ->middleware('throttle:upload')
+            ->name('settings.upload-ecosystem-logo');
         Route::post('/settings/clear-cache', [AdminSettingController::class, 'clearCache'])->name('settings.clear-cache');
 
         // Memberships

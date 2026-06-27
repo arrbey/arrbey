@@ -93,6 +93,9 @@ class SettingController extends Controller
             'landing_program_title'    => 'Pilih Cara Belajar Terbaik Untukmu',
             'landing_gallery_title'    => 'Rasanya Gabung Komunitas Skolah.com',
             'landing_gallery_subtitle' => 'Intip keseruan teman-teman komunitas dalam berbagai kegiatan pengembangan diri.',
+            'ecosystem_center_title'    => 'ARRBEY',
+            'ecosystem_center_subtitle' => 'GROUP',
+            'ecosystem_center_motto'    => "From Plan to Execute.\nFrom Brand to Demand.\nFrom Local to Global.",
         ],
     ];
 
@@ -199,6 +202,31 @@ class SettingController extends Controller
         Cache::forget('setting.site_favicon');
 
         return back()->with('success', 'Favicon berhasil diperbarui.');
+    }
+
+    public function uploadEcosystemLogo(Request $request)
+    {
+        $request->validate([
+            'ecosystem_logo' => ['required', 'image', 'mimes:jpg,jpeg,png,svg,webp', 'max:2048'],
+        ]);
+
+        $file = $request->file('ecosystem_logo');
+        $realMime = (new \finfo(FILEINFO_MIME_TYPE))->file($file->getRealPath());
+        if (! in_array($realMime, ['image/jpeg', 'image/png', 'image/svg+xml', 'image/webp'])) {
+            return back()->withErrors(['ecosystem_logo' => 'Tipe file tidak diizinkan.']);
+        }
+
+        $oldLogo = Setting::get('ecosystem_center_logo');
+        if ($oldLogo) {
+            $this->storage->delete($oldLogo);
+        }
+
+        $path = $this->storage->uploadBanner($file);
+
+        Setting::set('ecosystem_center_logo', $path, 'landing');
+        Cache::forget('setting.ecosystem_center_logo');
+
+        return back()->with('success', 'Logo pusat ekosistem berhasil diperbarui.');
     }
 
     public function clearCache(Request $request)

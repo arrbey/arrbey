@@ -32,7 +32,15 @@
                                     </div>
                                     <div>
                                         <span class="font-bold text-gray-900 block">{{ $institution->name }}</span>
-                                        <span class="text-[10px] text-gray-400 font-mono">{{ $institution->slug }}</span>
+                                        <div class="flex items-center gap-2 mt-0.5">
+                                            @if($institution->abbreviation)
+                                                <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded text-[9px] font-bold">{{ $institution->abbreviation }}</span>
+                                            @endif
+                                            @if($institution->position_order)
+                                                <span class="px-1.5 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded text-[9px] font-bold">Posisi {{ $institution->position_order }}</span>
+                                            @endif
+                                            <span class="text-[10px] text-gray-400 font-mono">{{ $institution->slug }}</span>
+                                        </div>
                                     </div>
                                 </div>
                             </td>

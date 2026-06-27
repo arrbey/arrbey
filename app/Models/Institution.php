@@ -13,10 +13,13 @@ class Institution extends Model
 
     protected $fillable = [
         'name',
+        'abbreviation',
         'slug',
         'logo',
         'description',
+        'tagline',
         'is_active',
+        'position_order',
     ];
 
     protected static function boot()

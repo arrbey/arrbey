@@ -84,6 +84,7 @@ class HomeController extends Controller
                 'landingPrograms'   => $this->hydrateCollection(\App\Models\LandingProgram::class, $rawData['landingPrograms'] ?? []),
                 'galleries'         => $this->hydrateCollection(\App\Models\Gallery::class, $rawData['galleries'] ?? []),
                 'campuses'          => $this->hydrateCollection(Campus::class, $rawData['campuses'] ?? []),
+                'homepageInstitutions' => $this->hydrateCollection(Institution::class, $rawData['homepageInstitutions'] ?? []),
                 'stats'             => $rawData['stats'] ?? [],
                 'promoBanners'      => $this->hydrateCollection(Banner::class, $rawData['promoBanners'] ?? []),
                 'recentUsers'       => $this->hydrateCollection(User::class, $rawData['recentUsers'] ?? []),
@@ -164,6 +165,7 @@ class HomeController extends Controller
                 'landingPrograms' => \App\Models\LandingProgram::active()->ordered()->get(),
                 'galleries'       => \App\Models\Gallery::active()->ordered()->get(),
                 'campuses'        => Campus::active()->ordered()->get(),
+                'homepageInstitutions' => Institution::active()->whereNotNull('position_order')->orderBy('position_order')->get(),
 
                 'stats' => $stats,
 
@@ -202,6 +204,7 @@ class HomeController extends Controller
             'galleries',
             'membershipPlans',
             'campuses',
+            'homepageInstitutions',
             'instructors',
             'testimonials',
             'heroBanners',
