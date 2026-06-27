@@ -1,6 +1,6 @@
-# Skolah.com — Platform Edukasi Digital Terlengkap di Indonesia
+# Arrbey — Platform Edukasi Digital Terlengkap di Indonesia
 
-Skolah.com adalah platform EdTech all-in-one untuk kursus online, bootcamp/webinar, toko buku, membership, sertifikat, checkout, dan pembayaran Midtrans.
+Arrbey adalah platform EdTech all-in-one untuk kursus online, bootcamp/webinar, toko buku, membership, sertifikat, checkout, dan pembayaran Midtrans.
 
 > Stack: Laravel 12 · MySQL 8 · Blade · Livewire 4 · Alpine.js · Tailwind CSS 4 · Vite
 ---
@@ -21,8 +21,8 @@ Skolah.com adalah platform EdTech all-in-one untuk kursus online, bootcamp/webin
 ## Instalasi Development
 
 ```bash
-git clone https://github.com/yourorg/skolah.git
-cd skolah
+git clone https://github.com/arrbey/arrbey.git
+cd arrbey
 composer install
 npm install
 cp .env.example .env
@@ -51,7 +51,7 @@ composer run dev
 Jangan commit file `.env` ke GitHub. Gunakan `.env.example` untuk template publik.
 
 ```env
-APP_NAME="Skolah.com"
+APP_NAME="Arrbey"
 APP_ENV=local
 APP_DEBUG=true
 APP_URL=http://127.0.0.1:8000
@@ -60,7 +60,7 @@ APP_TIMEZONE=Asia/Jakarta
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=db_skolah
+DB_DATABASE=db_arrbey
 DB_USERNAME=root
 DB_PASSWORD=
 
@@ -119,7 +119,6 @@ Jika asset belum tersedia:
 
 ```bash
 npm ci
-npm run build
 ```
 
 ### 4. `.env` production
@@ -127,10 +126,10 @@ npm run build
 Buat `.env` langsung di server. Jangan commit ke GitHub.
 
 ```env
-APP_NAME="Skolah.com"
+APP_NAME="Arrbey"
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://skolah.com
+APP_URL=https://arrbey.com
 APP_TIMEZONE=Asia/Jakarta
 
 DB_CONNECTION=mysql
@@ -185,7 +184,7 @@ php artisan queue:work --tries=3 --timeout=120
 Webhook production yang harus didaftarkan di dashboard Midtrans:
 
 ```text
-https://skolah.com/api/midtrans/webhook
+https://arrbey.com/api/midtrans/webhook
 ```
 
 Webhook development/ngrok contoh:
@@ -237,7 +236,7 @@ Catatan keamanan:
 
 - `APP_ENV=production`
 - `APP_DEBUG=false`
-- `APP_URL=https://skolah.com`
+- `APP_URL=https://arrbey.com`
 - `.env` tidak masuk GitHub
 - Document root mengarah ke folder `public`
 - HTTPS aktif
@@ -296,4 +295,4 @@ MIT
 
 ---
 
-Skolah.com — Platform Edukasi Digital Terlengkap di Indonesia
+Arrbey — Platform Edukasi Digital Terlengkap di Indonesia
